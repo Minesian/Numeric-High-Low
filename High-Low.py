@@ -1,25 +1,42 @@
+# Made by Minesian. Github: https://github.com/Minesian
 import random as rd
 
-def High_Low(ni, nr, guess):
-    if guess == "H":
-        if nr > ni:
-            print(f"You win. The number was {nr}")
-        else: print(f"You lose. The number was {nr}")
-    if guess == "L":
-        if nr < ni:
-            print(f"You win. The number was {nr}")
-        else: print(f"You lose. The number was {nr}")
-    if nr == ni:
+# the game
+def high_low():
+
+# variables
+    ni = rd.randint(1,9)
+    nr = rd.randint(1, 9)
+    guess = input(f"Is the number higher or lower than {ni}? (H/L): ").upper()
+
+    if guess != "H" and guess != "L":
+        print("Invalid input. Enter 'H' or 'L'.")
+
+    elif guess == "H" and nr > ni or guess == "L" and nr < ni:
+        print(f"You win. the number was {nr}")
+
+    elif nr == ni:
         print(f"The number was the same.")
 
-while True:
-    ni = rd.randint(1, 9)
-    nr = rd.randint(1, 9)
-    print(f"Is the next number Higher (H) or Lower (L) than {ni}? (Q to quit)")
-    guess = input("Guess (H/L): ").upper()
+    else:
+        print(f"You lose. the number was {nr}")
 
-    if guess == "Q":
-        print("Game exited.")
-        break
+#redo
+running = True
 
-    High_Low(ni, nr, guess)
+while running:
+
+    high_low()
+
+    while True:
+        again = input("Replay? (y/n): ")
+        if again == "y":
+            break
+
+        if again == "n":
+            running = False
+            print("Done.")
+            break
+
+        else:  
+            print("Invalid input. Please enter 'y' or 'n'.")
